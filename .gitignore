@@ -1,0 +1,66 @@
+
+# ─────────────────────────────────────────────────────────────
+# 安全限制（2026-12-30 加，與 programming-rust 同一套）
+# 原則：只擋「唔應該入 repo」嘅嘢；唔會刪本機任何檔案。
+# 真係要加某個被擋嘅檔，用：git add -f <檔案>
+# ─────────────────────────────────────────────────────────────
+
+# 1. 憑證、密鑰、權杖：一律當機密
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+id_rsa*
+id_ed25519*
+*.token
+token.json
+secrets.json
+secrets.yml
+*credentials.json
+
+# 2. 編輯器、IDE、作業系統垃圾
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 3. 暫存、日誌、備份：唔應該留嘅中間物
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.stackdump
+*.lnk
+
+# 4. 編譯／執行產物（target 之外出現就要擋）
+*.exe
+*.pdb
+*.dll
+*.lib
+*.rlib
+*.rmeta
+
+# 5. 大件媒體：電子書、錄影、音檔（自用成品唔入 repo）
+*.epub
+*.kepub.epub
+*.mobi
+*.azw3
+*.mp4
+*.mkv
+*.mov
+*.wav
+*.mp3
+*.pdf
+
+# 6. 多層 crate 嘅 build 目錄
+**/target/
